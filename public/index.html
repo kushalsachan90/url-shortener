@@ -30,7 +30,7 @@
    const response=await fetch("/links");
   const links=await response.json();
   console.log("links",links)
-  const list =document.querySelector(".shortened-urls");
+  const list =document.getElementById("shortened_urls");
   list.innerHTML=" "
   for (const[shortCode,url] of Object.entries(links)){
     const li=document.createElement('li');

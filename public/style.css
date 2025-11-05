@@ -11,9 +11,9 @@ body {
   min-height: 100vh;
   display: flex;
   justify-content: center;
-  align-items: flex-start; /* keep container top-aligned */
+  align-items: flex-start;
   padding-top: 30px;
-  overflow: hidden; /* remove scroll from whole page */
+  overflow: hidden;
 }
 
 /* Container */
@@ -21,7 +21,7 @@ body {
   background-color: #ffffff;
   padding: 30px 40px;
   border-radius: 15px;
-  box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
   width: 100%;
   max-width: 450px;
   text-align: center;
@@ -60,7 +60,7 @@ input {
 input:focus {
   outline: none;
   border-color: #2575fc;
-  box-shadow: 0 0 5px rgba(37,117,252,0.5);
+  box-shadow: 0 0 5px rgba(37, 117, 252, 0.5);
 }
 
 /* Button */
@@ -78,32 +78,53 @@ button {
 
 button:hover {
   background-color: #6a11cb;
-  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
 }
 
 /* Shortened URLs list */
-.shortened-urls {
+#shortened_urls {
   list-style-type: none;
   margin-top: 20px;
   padding-left: 0;
-  max-height: 300px;  /* limit height of the list */
-  overflow-y: auto;   /* scroll only inside the list */
-  border: 1px solid #ccc; /* optional: visual border for scrolling */
+  max-height: 300px;
+  overflow-y: auto;
+  border: 1px solid #ccc;
   border-radius: 8px;
   scrollbar-width: none;
 }
 
-/* List items */
-.shortened-urls li {
-  background: #f2f2f2;
+/* Each shortened URL item */
+#shortened_urls li {
+  background: #f9f9f9;
   padding: 10px 12px;
   border-radius: 8px;
   margin: 5px;
   word-break: break-word;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  max-width: 100%;
+  overflow-x: auto;
 }
 
-/* Responsive */
-@media(max-width: 500px){
+/* Shortened link styling */
+#shortened_urls li a {
+  color: #2575fc;
+  text-decoration: none;
+  font-weight: 500;
+  word-break: break-all;
+}
+
+#shortened_urls li a:hover {
+  text-decoration: underline;
+}
+
+/* Scrollbar hide (optional aesthetic) */
+#shortened_urls::-webkit-scrollbar {
+  display: none;
+}
+
+/* Responsive Design */
+@media (max-width: 500px) {
   .container {
     padding: 20px;
   }
